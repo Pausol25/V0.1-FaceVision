@@ -1,0 +1,341 @@
+# Software Architecture
+
+## 1. Purpose
+
+This document describes the software architecture of FaceVision Version 0.1. The objective is to define a modular and maintainable architecture that supports future extensions while keeping the first implementation simple.
+
+---
+
+# 2. Architectural Overview
+
+FaceVision follows a modular architecture in which each component has a single responsibility. This design simplifies maintenance, testing, and future feature development.
+
+The current version focuses exclusively on webcam acquisition and face detection.
+
+```
+                Webcam
+                   │
+                   ▼
+          Camera Module
+                   │
+                   ▼
+         Face Detection Module
+                   │
+                   ▼
+          Rendering Module
+                   │
+                   ▼
+             User Display
+```
+
+---
+
+# 3. Project Structure
+
+```
+facevision/
+
+├── docs/
+│
+├── src/
+│   ├── camera/
+│   │   └── camera.py
+│   │
+│   ├── detector/
+│   │   └── detector.py
+│   │
+│   ├── ui/
+│   │   └── renderer.py
+│   │
+│   ├── utils/
+│   │
+│   ├── config/
+│   │
+│   └── main.py
+│
+├── tests/
+│
+├── assets/
+│
+├── models/
+│
+├── .github/
+│
+└── README.md
+```
+
+---
+
+# 4. Module Description
+
+## Camera Module
+
+Responsibilities
+
+* Initialize the webcam.
+* Capture video frames.
+* Return valid frames.
+* Handle camera errors.
+
+---
+
+## Face Detection Module
+
+Responsibilities
+
+* Load the YuNet detector.
+* Process every frame.
+* Detect faces.
+* Return bounding boxes and confidence scores.
+
+---
+
+## Rendering Module
+
+Responsibilities
+
+* Draw bounding boxes.
+* Display FPS information.
+* Display processed frames.
+
+---
+
+## Utilities
+
+Responsibilities
+
+* Shared helper functions.
+* Logging.
+* Image utilities.
+* Common constants.
+
+---
+
+## Configuration
+
+Responsibilities
+
+* Detection threshold.
+* Camera settings.
+* Model path.
+* Application constants.
+
+---
+
+# 5. Data Flow
+
+Each captured frame follows the pipeline below.
+
+```
+Camera
+
+↓
+
+Frame
+
+↓
+
+Detector
+
+↓
+
+Detected Faces
+
+↓
+
+Renderer
+
+↓
+
+Display
+```
+
+---
+
+# 6. Design Principles
+
+The software architecture follows the following principles:
+
+* Separation of concerns.
+* Single Responsibility Principle.
+* High cohesion.
+* Low coupling.
+* Modular development.
+* Easy extensibility.
+* Testability.
+
+---
+
+# 7. Future Extensions
+
+The architecture has been designed to support future modules without modifying the existing ones.
+
+Future modules include:
+
+* Face Tracking
+* Face Registration
+* Face Recognition
+* Database
+* Settings
+* User Management
+* Performance Monitoring
+
+```
+
+---
+
+Ahora el segundo documento.
+
+# 2. Git Workflow
+
+Este documento define **cómo vamos a trabajar** durante el desarrollo.
+
+---
+
+:::writing{variant="document" id="81642"}
+# Git Workflow
+
+## 1. Purpose
+
+This document defines the Git workflow adopted during the development of FaceVision.
+
+The objective is to maintain a clean version history, isolate new features, and simulate a professional software development environment.
+
+---
+
+# 2. Branch Strategy
+
+The project follows a feature-branch workflow.
+
+```
+
+main
+│
+├── feature/project-setup
+├── feature/webcam
+├── feature/face-detection
+├── feature/testing
+├── feature/documentation
+└── feature/future-features
+
+```
+
+The **main** branch always contains the latest stable version of the project.
+
+Each new feature is developed in its own branch.
+
+---
+
+# 3. Development Process
+
+Every feature follows the same workflow:
+
+```
+
+Create feature branch
+
+↓
+
+Implement feature
+
+↓
+
+Local testing
+
+↓
+
+Commit changes
+
+↓
+
+Push to GitHub
+
+↓
+
+Pull Request
+
+↓
+
+Code Review
+
+↓
+
+Merge into main
+
+```
+
+---
+
+# 4. Commit Convention
+
+Commit messages should be short, descriptive, and written in the imperative mood.
+
+Examples:
+
+```
+
+Add webcam module
+
+Implement YuNet detector
+
+Draw bounding boxes
+
+Configure GitHub Actions
+
+Update documentation
+
+Fix camera initialization bug
+
+```
+
+---
+
+# 5. Pull Requests
+
+Every completed feature should be merged into the **main** branch through a Pull Request.
+
+Each Pull Request should include:
+
+- Description of the implemented feature.
+- Tests performed.
+- Related documentation updates.
+
+---
+
+# 6. Continuous Integration
+
+Every push triggers the GitHub Actions workflow.
+
+The pipeline performs:
+
+- Dependency installation.
+- Code formatting checks.
+- Static analysis.
+- Unit tests.
+
+Only successful builds should be merged into the main branch.
+
+---
+
+# 7. Versioning
+
+The project follows semantic versioning.
+
+Examples:
+
+Version 0.1.0
+
+Initial face detection application.
+
+Version 0.2.0
+
+Facial landmarks support.
+
+Version 0.3.0
+
+Face tracking.
+
+Version 1.0.0
+
+Complete face recognition system.
+```
