@@ -1,1 +1,175 @@
+# State of the Art
+
+## 1. Introduction
+
+Computer Vision is one of the most active research areas within Artificial Intelligence. Its main objective is to enable computers to acquire, process, and interpret visual information obtained from images or video streams. Thanks to recent advances in deep learning, Computer Vision systems have achieved remarkable performance in tasks that were previously considered extremely challenging, such as object detection, image segmentation, autonomous driving, medical image analysis, and facial analysis.
+
+Face detection has become one of the most widespread Computer Vision applications. It is used in smartphone authentication, video surveillance, access control systems, social media, augmented reality, robotics, and human-computer interaction. Due to its relevance and accessibility, face detection represents an excellent application domain for learning modern Computer Vision techniques.
+
+This project focuses on developing a local real-time face detection application. The first version aims to detect human faces captured by a webcam and display a bounding box around each detected face. Face recognition and identity management are intentionally excluded from the first iteration to maintain a modular and incremental development process.
+
+---
+
+## 2. Face Detection and Face Recognition
+
+Although these concepts are often confused, they solve different problems.
+
+**Face Detection** determines whether a human face is present in an image and estimates its location by returning one or more bounding boxes. The output answers the question:
+
+> "Where is the face?"
+
+**Face Recognition**, on the other hand, attempts to determine the identity of the detected person by comparing facial features with previously stored representations. It answers the question:
+
+> "Whose face is this?"
+
+Since recognition depends on the successful localization of a face, face detection is the first stage of almost every modern facial recognition pipeline.
+
+---
+
+## 3. Evolution of Face Detection Methods
+
+### 3.1 Classical Methods
+
+Early face detection systems relied on manually designed image features.
+
+One of the most influential algorithms was the **Viola–Jones detector**, introduced in 2001. It used Haar-like features together with a cascade classifier to achieve real-time face detection on conventional CPUs. Although revolutionary at the time, its performance degraded significantly under changes in illumination, pose, and partial occlusion.
+
+Another important approach combined **Histogram of Oriented Gradients (HOG)** with **Support Vector Machines (SVMs)**. Instead of relying on intensity patterns, HOG described the distribution of image gradients, making the detector more robust than Haar Cascades. However, it still depended on handcrafted features designed by humans.
+
+---
+
+### 3.2 Deep Learning Approaches
+
+The emergence of Convolutional Neural Networks (CNNs) transformed face detection. Instead of manually defining visual features, neural networks automatically learn discriminative representations from large datasets.
+
+Modern detectors are significantly more accurate and robust under challenging conditions, including changes in illumination, facial expressions, head orientation, and partial occlusions.
+
+Deep learning has therefore become the dominant approach in real-time face detection systems.
+
+---
+
+## 4. Current Face Detection Models
+
+Several modern face detection models are widely used in both academia and industry.
+
+### MTCNN
+
+MTCNN (Multi-task Cascaded Convolutional Networks) performs detection through three sequential neural networks that progressively refine candidate regions. Besides detecting faces, it estimates five facial landmarks.
+
+**Advantages**
+
+* High detection accuracy.
+* Facial landmark estimation.
+* Good robustness.
+
+**Limitations**
+
+* Higher computational cost.
+* Lower real-time performance on CPU-only systems.
+
+---
+
+### RetinaFace
+
+RetinaFace is considered one of the most accurate face detectors currently available. It provides high-quality bounding boxes together with facial landmarks and performs particularly well under challenging conditions.
+
+**Advantages**
+
+* Excellent detection accuracy.
+* Robust against pose and illumination variations.
+* Strong performance in research benchmarks.
+
+**Limitations**
+
+* Higher computational requirements.
+* Better suited for GPU-based systems.
+
+---
+
+### BlazeFace
+
+BlazeFace was designed by Google for lightweight mobile applications.
+
+Its main objective is to maximize inference speed while maintaining acceptable detection quality.
+
+**Advantages**
+
+* Extremely fast.
+* Optimized for mobile devices.
+* Low computational cost.
+
+**Limitations**
+
+* Slightly lower accuracy than larger models.
+
+---
+
+### MediaPipe Face Detection
+
+MediaPipe provides a complete Computer Vision framework for real-time applications. It integrates optimized face detection pipelines that are simple to deploy and highly efficient on consumer hardware.
+
+**Advantages**
+
+* Easy integration.
+* Excellent documentation.
+* High real-time performance.
+
+**Limitations**
+
+* Less configurable than lower-level implementations.
+
+---
+
+### YuNet
+
+YuNet is a lightweight face detector specifically developed for OpenCV. It has been designed to provide an excellent compromise between computational efficiency and detection accuracy while running efficiently on standard CPUs.
+
+**Advantages**
+
+* High inference speed.
+* Lightweight architecture.
+* Excellent OpenCV integration.
+* Suitable for real-time desktop applications.
+
+**Limitations**
+
+* Slightly lower accuracy than larger models such as RetinaFace under very challenging conditions.
+
+---
+
+## 5. Comparative Analysis
+
+| Model      | Accuracy    | Speed     | CPU Performance | Ease of Integration |
+| ---------- | ----------- | --------- | --------------- | ------------------- |
+| MTCNN      | High        | Medium    | Medium          | Medium              |
+| RetinaFace | Very High   | Medium    | Moderate        | Medium              |
+| BlazeFace  | Medium-High | Very High | Excellent       | High                |
+| MediaPipe  | High        | Very High | Excellent       | Very High           |
+| YuNet      | High        | Very High | Excellent       | Very High           |
+
+Although RetinaFace provides the highest accuracy, its computational requirements are significantly higher than those of lightweight detectors. MediaPipe offers an excellent development experience but abstracts much of the underlying detection pipeline. YuNet achieves a balanced compromise between performance, computational efficiency, and implementation simplicity, making it especially suitable for educational and local real-time applications.
+
+---
+
+## 6. Technology Selection
+
+After reviewing the current state of face detection technologies, **YuNet** has been selected as the face detection model for this project.
+
+This decision is based on the following considerations:
+
+* It provides high detection accuracy while maintaining real-time performance on standard CPUs.
+* It integrates seamlessly with OpenCV, reducing development complexity.
+* It does not require dedicated GPU hardware.
+* Its lightweight architecture makes it suitable for educational purposes and incremental software development.
+* It offers sufficient performance for the objectives of the first project iteration while leaving room for future extensions such as face tracking and recognition.
+
+For these reasons, YuNet represents the most appropriate technology for the initial implementation of the proposed application.
+
+---
+
+## 7. Conclusion
+
+The evolution of face detection has progressed from handcrafted feature-based methods to deep learning solutions capable of achieving remarkable accuracy in real-time environments. Among the currently available models, YuNet provides the most balanced solution for this project's objectives, combining efficiency, simplicity, and strong integration with the OpenCV ecosystem.
+
+The selected technology establishes a solid foundation for future project iterations, where additional capabilities such as facial landmark analysis, face tracking, and face recognition will be progressively incorporated.
 
