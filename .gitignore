@@ -27,3 +27,6 @@ Thumbs.db
 
 # Environment variables
 .env
+
+# Locally enrolled people (biometric data)
+data/people/
