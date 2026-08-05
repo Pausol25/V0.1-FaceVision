@@ -1,0 +1,150 @@
+# Software Requirements Specification
+
+## 1. Purpose
+
+The purpose of this document is to define the functional and non-functional requirements for the first version (V0.1) of FaceVision.
+
+This specification establishes the expected behaviour of the application and serves as the reference for the implementation, testing, and validation phases.
+
+---
+
+## 2. Scope
+
+Version 0.1 focuses exclusively on real-time face detection using a webcam.
+
+The application will detect human faces in each captured frame and display a bounding box around every detected face.
+
+Face recognition, user registration, and data persistence are outside the scope of this version.
+
+---
+
+# 3. Functional Requirements
+
+### FR-01 Webcam Initialization
+
+The application shall detect and initialize the default webcam available on the system.
+
+---
+
+### FR-02 Video Streaming
+
+The application shall continuously capture video frames from the webcam.
+
+---
+
+### FR-03 Face Detection
+
+The application shall detect one or multiple human faces present in each frame.
+
+---
+
+### FR-04 Bounding Box Visualization
+
+The application shall display a bounding box around every detected face.
+
+---
+
+### FR-05 Real-Time Processing
+
+The application shall process frames continuously while the webcam is active.
+
+---
+
+### FR-06 Application Exit
+
+The application shall allow the user to terminate execution safely using a predefined keyboard command.
+
+---
+
+### FR-07 Multiple Face Support
+
+The application shall detect multiple faces simultaneously whenever possible.
+
+---
+
+# 4. Non-Functional Requirements
+
+### NFR-01 Performance
+
+The application should operate in real time on a standard consumer laptop.
+
+---
+
+### NFR-02 Maintainability
+
+The software shall follow a modular architecture to facilitate future extensions.
+
+---
+
+### NFR-03 Portability
+
+The application shall be executable on Windows.
+
+---
+
+### NFR-04 Usability
+
+The graphical interface shall be simple and require no user configuration.
+
+---
+
+### NFR-05 Reliability
+
+The application shall continue operating while valid frames are received from the webcam.
+
+---
+
+### NFR-06 Readability
+
+The source code shall follow Python coding conventions and include documentation where appropriate.
+
+---
+
+### NFR-07 Testability
+
+The project shall include automated tests for the implemented software components whenever applicable.
+
+---
+
+### NFR-08 Version Control
+
+All source code shall be maintained using Git and hosted on GitHub.
+
+---
+
+# 5. Constraints
+
+The first project version shall:
+
+* Execute entirely on the local machine.
+* Not require an Internet connection.
+* Not store biometric information.
+* Not perform face recognition.
+* Not require GPU acceleration.
+
+---
+
+# 6. Assumptions
+
+The project assumes that:
+
+* The computer has a functional webcam.
+* Adequate lighting conditions are available.
+* The user grants access to the webcam.
+* Python and the required dependencies are correctly installed.
+
+---
+
+# 7. Future Requirements
+
+The following features are intentionally excluded from Version 0.1 but are planned for future iterations:
+
+* Face registration.
+* Face recognition.
+* User database.
+* Face embeddings.
+* Facial landmarks visualization.
+* Face tracking.
+* Recognition history.
+* Configuration menu.
+* Cross-platform packaging.
